@@ -24,6 +24,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 						"default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none';")
 				.and().xssProtection().block(true).and().contentTypeOptions() 
 				.and().frameOptions().deny()
+				.and().cacheControl()
+				.and().httpStrictTransportSecurity().includeSubDomains(true).maxAgeInSeconds(31536000)
 				.and().authorizeRequests()
 				.antMatchers("/api/LoginAndroid", "/api/LoginForTab", "/api/OtpForAndroid", "/api/OtpForMerchant",
 						"/api/OtpForUser", "/api/CheckDeviceId")
